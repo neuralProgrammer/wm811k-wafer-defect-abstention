@@ -1,0 +1,41 @@
+{
+  "target_defect_precision": 0.95,
+  "primary_method": "max_softmax",
+  "primary_threshold": 0.7602168220679468,
+  "max_softmax": {
+    "val": {
+      "threshold": 0.7602168220679468,
+      "overall_coverage": 0.9700691337942253,
+      "abstain_rate": 0.029930866205774675,
+      "defect_coverage": 0.875532821824382,
+      "defect_precision": 0.9529373580006492,
+      "overall_acc_kept": 0.9904837763058606
+    },
+    "test": {
+      "threshold": 0.7602168220679468,
+      "overall_coverage": 0.9679476828677539,
+      "abstain_rate": 0.0320523171322461,
+      "defect_coverage": 0.8708965517241379,
+      "defect_precision": 0.9233449477351916,
+      "overall_acc_kept": 0.986696138126616
+    }
+  },
+  "energy": {
+    "val": {
+      "threshold": 4.973867108205227,
+      "overall_coverage": 0.9342008946726311,
+      "abstain_rate": 0.06579910532736888,
+      "defect_coverage": 0.8371696504688833,
+      "defect_precision": 0.9511201629327902,
+      "overall_acc_kept": 0.9920337802542225
+    },
+    "test": {
+      "threshold": 4.973867108205227,
+      "overall_coverage": 0.9323025997093493,
+      "abstain_rate": 0.06769740029065074,
+      "defect_coverage": 0.825655172413793,
+      "defect_precision": 0.9358503174072836,
+      "overall_acc_kept": 0.9899978350292271
+    }
+  }
+}
