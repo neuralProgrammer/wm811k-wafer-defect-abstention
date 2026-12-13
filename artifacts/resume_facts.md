@@ -1,7 +1,0 @@
-# Resume Facts (Auto-Generated from Computed Notebook Metrics)
-
-- **Dataset & Split [Cell 14]:** Engineered 142 per-(wafer, stage) sensor & consumable-usage features across 1977 chronologically ordered CMP runs (1680 dev, 297 untouched holdout; 5-fold expanding walk-forward with 20-wafer gap).
-- **Virtual Metrology Accuracy [Cell 18, Cell 25]:** LightGBM with sparse metrology lags (N=1) achieved mean walk-forward RMSE 6.0409 (R² 0.8634) vs. Ridge RMSE 7.5815 and EWMA RMSE 23.9100; untouched holdout walk-forward VM achieved RMSE 5.0714, MAE 4.0305, R² 0.9676.
-- **Uncertainty & Explainability [Cell 20, Cell 21]:** Time-ordered split conformal intervals (nominal 90%) achieved 0.995 empirical coverage (half-width ±13.13); physical sensor-group SHAP rankings achieved 0.9643 mean pairwise Spearman correlation across walk-forward folds.
-- **Robustness & SPC [Cell 22, Cell 23]:** Test-time sensor-dropout stress testing identified `USAGE_OF_DRESSER_TABLE` as the highest-impact channel (+2.4407 RMSE, +34.97%); residual SPC (Western Electric Rules 1 & 2) recorded 0.0240 in-control false-alarm rate.
-- **Trace-Driven R2R Control Simulation [Cell 27]:** In a trace-driven holdout simulation (N=5, λ=0.3, 80.0% metrology saved), VM + EWMA bias correction achieved removal-error std 55.277 (95% block-bootstrap CI [48.535, 60.500]), reducing std by 82.43% vs. fixed-time (314.699) and 81.44% vs. sparse EWMA (297.908).
