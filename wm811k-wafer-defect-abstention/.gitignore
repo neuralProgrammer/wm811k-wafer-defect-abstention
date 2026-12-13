@@ -1,0 +1,19 @@
+﻿# Large raw datasets & numpy caches
+LSWMD.pkl
+*.pkl
+*.npz
+data/
+
+# Intermediate training runs (keep final artifacts/model.pt)
+artifacts/cnn_runs/
+artifacts/ood_runs/
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+src/
+tests/
+CMP-VirtualMeteo.ipynb
+CMP-VirtualMeteo.ipynb

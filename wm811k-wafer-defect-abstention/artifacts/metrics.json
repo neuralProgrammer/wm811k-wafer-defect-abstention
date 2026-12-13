@@ -1,0 +1,117 @@
+{
+  "project": "wm811k_wafer_defect_abstention",
+  "dataset": {
+    "total_raw_rows": 811457,
+    "labelled_wafers": 172950,
+    "unique_lots": 10762,
+    "train_wafers": 123588,
+    "val_wafers": 24590,
+    "test_wafers": 24772
+  },
+  "lgbm_val": {
+    "macro_f1_9": 0.8676332368868952,
+    "macro_f1_8": 0.853304732842645
+  },
+  "cnn_val": {
+    "params": 835369,
+    "winner_loss": "ce",
+    "winner_seed": 42,
+    "winner_loss_3seed_mean_f1_9": 0.9006070400782753,
+    "winner_loss_3seed_std_f1_9": 0.0009204552299909484,
+    "best_run_f1_9": 0.9014549915042612,
+    "no_aug_f1_9": 0.8861116501397619,
+    "aug_delta_f1_9": 0.01534334136449933
+  },
+  "cnn_test": {
+    "macro_f1_9": 0.881983200323738,
+    "macro_f1_8": 0.8685631085503218
+  },
+  "calibration": {
+    "temperature": 0.7786498665809631,
+    "val_nll_before": 0.0676468163728714,
+    "val_nll_after": 0.06261362880468369,
+    "val_ece_before": 0.010623076601743995,
+    "val_ece_after": 0.0022219132763819263,
+    "test_nll_before": 0.07936234772205353,
+    "test_nll_after": 0.0762481838464737,
+    "test_ece_before": 0.010193698704916395,
+    "test_ece_after": 0.00453544658440752
+  },
+  "abstention": {
+    "target_defect_precision": 0.95,
+    "primary_method": "max_softmax",
+    "primary_threshold": 0.7602168220679468,
+    "max_softmax": {
+      "val": {
+        "threshold": 0.7602168220679468,
+        "overall_coverage": 0.9700691337942253,
+        "abstain_rate": 0.029930866205774675,
+        "defect_coverage": 0.875532821824382,
+        "defect_precision": 0.9529373580006492,
+        "overall_acc_kept": 0.9904837763058606
+      },
+      "test": {
+        "threshold": 0.7602168220679468,
+        "overall_coverage": 0.9679476828677539,
+        "abstain_rate": 0.0320523171322461,
+        "defect_coverage": 0.8708965517241379,
+        "defect_precision": 0.9233449477351916,
+        "overall_acc_kept": 0.986696138126616
+      }
+    },
+    "energy": {
+      "val": {
+        "threshold": 4.973867108205227,
+        "overall_coverage": 0.9342008946726311,
+        "abstain_rate": 0.06579910532736888,
+        "defect_coverage": 0.8371696504688833,
+        "defect_precision": 0.9511201629327902,
+        "overall_acc_kept": 0.9920337802542225
+      },
+      "test": {
+        "threshold": 4.973867108205227,
+        "overall_coverage": 0.9323025997093493,
+        "abstain_rate": 0.06769740029065074,
+        "defect_coverage": 0.825655172413793,
+        "defect_precision": 0.9358503174072836,
+        "overall_acc_kept": 0.9899978350292271
+      }
+    }
+  },
+  "ood": {
+    "leave_one_out": [
+      {
+        "omitted_class": "Donut",
+        "n_ood_val": 76,
+        "auroc_max_softmax": 0.867388881970775,
+        "auroc_energy": 0.35040503171120263
+      },
+      {
+        "omitted_class": "Scratch",
+        "n_ood_val": 157,
+        "auroc_max_softmax": 0.8983172752941164,
+        "auroc_energy": 0.8989945466361798
+      }
+    ],
+    "synthetic_mixed_maps": {
+      "note": "SYNTHETIC union of fail dies from two val maps; not real fab mixed defects",
+      "n_maps": 400,
+      "pairs": [
+        "Center+Edge-Ring",
+        "Scratch+Edge-Loc",
+        "Donut+Loc",
+        "Center+Scratch"
+      ],
+      "abstain_rate_max_softmax": 0.27,
+      "abstain_rate_energy": 0.265
+    }
+  },
+  "gradcam_sanity": {
+    "mean_mad": 0.2782071746057934,
+    "mean_pearson_r": 0.18965915443918477
+  },
+  "psi_drift": {
+    "simulated_psi": 0.22626493538045475,
+    "status": "MODERATE_DRIFT (>=0.10)"
+  }
+}

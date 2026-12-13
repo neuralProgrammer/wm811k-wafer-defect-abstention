@@ -1,0 +1,26 @@
+﻿# WM-811K Wafer-Map Defect Classifier with Abstention
+
+End-to-end semiconductor wafer-map defect classification and uncertainty-aware abstention pipeline built on **WM-811K** (`811,457` raw wafer maps; `172,950` labelled across 9 classes and `10,762` unique lots).
+
+## Key Engineering & Modeling Decisions
+- **Zero-Leakage Lot-Grouped Evaluation:** Split 70/15/15 by `lotName` (`123,588` train / `24,590` val / `24,772` test) with verified zero lot overlap. `"none"` class undersampling was applied strictly to training; validation and test reflect the natural class distribution.
+- **Feature-Engineered Tabular Baseline:** Extracted 30 radial, angular, Radon-transform, and connected-component geometry features; class-weighted LightGBM achieved **0.8676** 9-class macro-F1 (**0.8533** defect-only) on natural validation.
+- **Compact CNN (<1M Parameters) & Ablation:** Trained an **835,369**-parameter CNN across 3 losses x 3 seeds. Standard Cross-Entropy won on validation at **0.9006 ± 0.0009** macro-F1, with exact dihedral (`rot90` + flip) augmentation adding **+0.0153** macro-F1.
+- **Single Held-Out Test Evaluation:** Evaluated once on `24,772` unseen-lot test wafers, achieving **0.8820** 9-class macro-F1 (95% lot-cluster bootstrap CI: `[0.8629, 0.8955]`) and **0.8686** 8-class defect-only macro-F1 (`[0.8472, 0.8837]`).
+- **Calibration & Engineer Escalation (Abstention):** Val-fitted temperature scaling (`T = 0.7786`) reduced test ECE from **0.0102** to **0.0045**. Tuning `max_softmax` on validation for 95% defect precision yielded **0.9233** test defect precision at **0.8709** defect coverage (**3.21%** overall abstain rate).
+- **OOD Stress Testing & Explainability:**
+  - Leave-one-defect-class-out AUROC: **0.8674** on `Donut` (`n=76`) and **0.8983** on `Scratch` (`n=157`) using max-softmax (vs. `0.3504` and `0.8990` for energy score).
+  - *Synthetic* mixed-defect maps (`n=400`, union of fail dies from two classes): **27.00%** abstain rate.
+  - Hook-based Grad-CAM verified via randomized-weights sanity check (`mean MAD = 0.2782`, `mean Pearson r = 0.1897`).
+- **Serving & Drift Monitoring:** Packaged as a containerized FastAPI service (`GET /health`, `POST /predict`) with `TestClient` validation and Population Stability Index (PSI) drift monitoring (`PSI = 0.2263` on simulated fab excursion).
+
+## Known Limitations
+1. **Precision shift under unseen lots:** Tuning for 95% defect precision on validation produced 92.33% on test lots, underscoring the need for ongoing calibration monitoring in production.
+2. **Energy score inversion on structured OOD:** Uncalibrated energy failed on `Donut` OOD (`0.3504` AUROC) by assigning high logit magnitudes to visually adjacent classes (`Center`), making calibrated max-softmax the safer escalation signal.
+3. **Single-label mixed-defect limitation:** Single-label softmax classifiers tend to lock onto the dominant pattern in superimposed defects (`27.0%` abstain rate on synthetic unions); real mixed-mode fab wafers require multi-label training or dedicated reconstruction/embedding OOD models.
+
+## Repository Structure
+- `WM-811K.ipynb` — Full reproducible notebook (EDA, lot-grouped split, LightGBM baseline, CNN ablations, calibration, abstention, OOD tests, Grad-CAM, serving & PSI drift check)
+- `app/main.py` — FastAPI `/predict` and `/health` inference service
+- `artifacts/` — Saved model weights (`model.pt`), calibration/abstention thresholds, `metrics.json`, `resume_facts.md`, and evaluation plots
+- `Dockerfile` & `requirements.txt` — CPU container build for inference serving
